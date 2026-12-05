@@ -100,7 +100,7 @@ export const getLive = async (req: Request, res: Response): Promise<void> => {
                 (v.customer_id IS NOT NULL AND v.customer_id = $2::uuid) AS is_mine,
                 COALESCE(u.full_name, b.nama_walkin) AS nama_lengkap,
                 COALESCE(u.no_whatsapp, b.whatsapp_walkin) AS no_whatsapp,
-                b.sumber, b.skip_count
+                b.sumber, b.skip_count, b.harga::int AS harga
          FROM v_live_queue v
          JOIN bookings b ON b.booking_id = v.booking_id
          LEFT JOIN users u ON u.user_id = b.customer_id
@@ -111,7 +111,7 @@ export const getLive = async (req: Request, res: Response): Promise<void> => {
     ).rows;
 
     const data = rows.map((r) => ({
-      ...(staff || r.is_mine ? { id: r.booking_id } : {}),
+      ...(staff || r.is_mine ? { id: r.booking_id, tanggal: meta.tanggal, harga: r.harga } : {}),
       nomor: nomor(r.queue_number),
       blok: r.blok_awal,
       jumlah_blok: r.jumlah_blok,

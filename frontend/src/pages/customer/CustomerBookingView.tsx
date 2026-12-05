@@ -250,13 +250,12 @@ export default function CustomerBookingView({
           </div>
 
           <div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full bg-[#18212c]/90 border border-white/15 px-2.5 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-semibold tracking-wider text-white shadow-md backdrop-blur-sm">
-            <span className="material-symbols-outlined text-[#7b92ad] text-sm">schedule</span>
             <span>Jam Operasional: <strong className="text-white font-bold">{jamBukaTampil} - {jamTutupTampil} WIB</strong></span>
           </div>
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs font-medium">
+          <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs font-medium">
             {error}
           </div>
         )}
@@ -430,7 +429,7 @@ export default function CustomerBookingView({
                   Memuat ketersediaan slot...
                 </div>
               ) : !slotMeta.buka ? (
-                <div className="p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-100 text-xs">
+                <div className="p-4 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                   {slotMeta.alasan_tutup || 'Studio tutup pada tanggal ini.'}
                 </div>
               ) : slots.length === 0 ? (
@@ -460,7 +459,7 @@ export default function CustomerBookingView({
                       : isInHoverRange
                         ? 'bg-[#1a2434] border-2 border-[#7b92ad]/70 text-white -translate-y-1 scale-[1.03] shadow-[0_12px_24px_rgba(0,0,0,0.35),0_0_16px_rgba(155,183,212,0.22)] cursor-pointer'
                         : !available
-                          ? 'bg-[#181515]/90 border-red-500/30 opacity-75 shadow-md cursor-not-allowed'
+                          ? 'bg-[#221519]/90 border-[#c97885]/35 opacity-75 shadow-md cursor-not-allowed'
                           : !canStartHere
                             ? 'bg-[#141a24]/75 border-white/10 opacity-60 shadow-md cursor-not-allowed'
                             : 'metallic-glass shadow-md bg-[#1c2432]/95 border border-white/20 hover:border-slate-300/40 hover:bg-[#1a2332] text-white cursor-pointer hover:-translate-y-1 hover:scale-[1.03] active:scale-95 hover:shadow-[0_12px_24px_rgba(0,0,0,0.35),0_0_16px_rgba(155,183,212,0.2)]';
@@ -508,7 +507,7 @@ export default function CustomerBookingView({
                               : isInHoverRange
                                 ? 'bg-[#9cb4cc]'
                                 : !available
-                                  ? 'bg-red-400'
+                                  ? 'bg-[#e08a98]'
                                   : !canStartHere
                                     ? 'bg-slate-500'
                                     : 'bg-emerald-400'
@@ -518,7 +517,7 @@ export default function CustomerBookingView({
                             className={`text-[8px] sm:text-[9px] font-label font-bold uppercase tracking-wider px-1.5 sm:px-2 py-0.5 rounded-full ${isInSelectedRange
                               ? selectedPillClass
                               : !available
-                                ? 'bg-red-950 text-red-300 border border-red-800/40'
+                                ? 'bg-[#28151a] text-[#f0c4cb] border border-[#c97885]/40'
                                 : !canStartHere
                                   ? 'bg-slate-800/80 text-slate-400 border border-white/10'
                                   : 'bg-[#50667f]/30 text-[#9cb4cc] border border-[#728aa6]/40'

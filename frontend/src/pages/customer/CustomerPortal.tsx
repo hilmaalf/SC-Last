@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import CustomerAntreanView from './CustomerAntreanView';
 import CustomerBookingView from './CustomerBookingView';
 import CustomerPricelistView from './CustomerPricelistView';
@@ -32,6 +32,14 @@ export default function CustomerPortal({
   const [reviewTicketInfo] = useState({ code: '-', service: '-' });
   const [selectedTicket, setSelectedTicket] = useState<any>(null);
   const [preselectedTreatment, setPreselectedTreatment] = useState<string | null>(null);
+  const [cancelNotice, setCancelNotice] = useState('');
+  const [queueRefreshKey, setQueueRefreshKey] = useState(0);
+
+  useEffect(() => {
+    if (!cancelNotice) return;
+    const timer = setTimeout(() => setCancelNotice(''), 5000);
+    return () => clearTimeout(timer);
+  }, [cancelNotice]);
 
   const { user: activeUser, logout } = useAuth();
   const userName = activeUser?.fullName || 'Customer';
@@ -144,7 +152,7 @@ export default function CustomerPortal({
             <button
               type="button"
               onClick={handleLogout}
-              className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#232d3b] hover:bg-rose-500/15 text-xs text-slate-300 hover:text-rose-200 border border-white/10 hover:border-rose-500/30 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
+              className="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#232d3b] hover:bg-[#9e3546]/25 text-xs text-slate-300 hover:text-[#f0c4cb] border border-white/10 hover:border-[#c97885]/40 transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
               title="Keluar"
             >
               <span className="material-symbols-outlined text-[15px] sm:text-[16px]">logout</span>
@@ -154,11 +162,34 @@ export default function CustomerPortal({
         </div>
       </header>
 
+      {/* Floating Notification Toast (e.g. after cancelling ticket) */}
+      {cancelNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed top-20 sm:top-24 right-4 left-4 sm:left-auto sm:min-w-[320px] sm:max-w-md z-50 p-3.5 sm:p-4 rounded-2xl bg-[#132822]/95 backdrop-blur-xl border border-emerald-400/45 text-emerald-100 text-xs sm:text-sm flex items-center justify-between gap-3 shadow-[0_18px_40px_rgba(0,0,0,0.55),0_0_20px_rgba(52,211,153,0.2)] animate-fadeSlide"
+        >
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="material-symbols-outlined text-[20px] text-emerald-400 shrink-0">check_circle</span>
+            <span className="font-semibold leading-snug">{cancelNotice}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setCancelNotice('')}
+            aria-label="Tutup notifikasi"
+            className="text-emerald-300/80 hover:text-white cursor-pointer p-0.5 shrink-0 transition-colors"
+          >
+            <span className="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+      )}
+
       {/* ================= MAIN CONTENT VIEW WITH SMOOTH TRANSITION ================= */}
       <main className="pt-16 sm:pt-20 flex-1 flex flex-col w-full max-w-full min-w-0 overflow-x-hidden relative z-10">
         <div key={activeTab} className="w-full max-w-full min-w-0 flex-1 flex flex-col animate-fadeSlide">
           {activeTab === 'antrean' && (
             <CustomerAntreanView
+              refreshKey={queueRefreshKey}
               onOpenTicket={handleOpenTicket}
               onCancelTicket={(ticket) => {
                 setSelectedTicket(ticket);
@@ -190,6 +221,7 @@ export default function CustomerPortal({
           )}
           {activeTab === 'tiket-saya' && (
             <CustomerTiketSayaView
+              refreshKey={queueRefreshKey}
               onNavigateToBooking={() => handleTabChange('booking')}
               onCancelTicket={(ticket) => {
                 setSelectedTicket(ticket);
@@ -281,7 +313,12 @@ export default function CustomerPortal({
         ticketData={{
           token: selectedTicket?.nomor || '-',
           nama: userName,
-          tanggal: selectedTicket?.tanggal || selectedTicket?.waktu || '-',
+          tanggal: (() => {
+            const raw = selectedTicket?.tanggal || selectedTicket?.waktu || '-';
+            return typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}/.test(raw.trim())
+              ? raw.trim().slice(0, 10)
+              : raw;
+          })(),
           waktu: selectedTicket?.jam_mulai ? `${selectedTicket.jam_mulai}${selectedTicket.jam_selesai ? ` - ${selectedTicket.jam_selesai}` : ''} WIB` : '-',
           layanan: selectedTicket?.treatment || '-',
           total: selectedTicket?.nominal || selectedTicket?.harga ? `Rp ${Number(selectedTicket.nominal || selectedTicket.harga).toLocaleString('id-ID')}` : '-',
@@ -304,7 +341,10 @@ export default function CustomerPortal({
         isOpen={isCancelModalOpen}
         onClose={() => setIsCancelModalOpen(false)}
         onConfirm={() => {
-          handleTabChange('antrean');
+          const nomor = selectedTicket?.nomor ? ` (${selectedTicket.nomor})` : '';
+          setCancelNotice(`Tiket antrean${nomor} berhasil dibatalkan.`);
+          setQueueRefreshKey((k) => k + 1);
+          setSelectedTicket(null);
         }}
         ticketId={selectedTicket?.id || ''}
         ticketCode={selectedTicket?.nomor || '-'}

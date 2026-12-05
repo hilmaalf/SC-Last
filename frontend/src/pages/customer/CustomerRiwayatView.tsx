@@ -114,8 +114,8 @@ export default function CustomerRiwayatView({
     }
     if (s === 'batal') {
       return {
-        pill: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
-        dot: 'bg-rose-400',
+        pill: 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40',
+        dot: 'bg-[#e08a98]',
       };
     }
     if (s === 'dilayani') {
@@ -186,7 +186,7 @@ export default function CustomerRiwayatView({
         </div>
 
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+          <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
             {error}
           </div>
         )}

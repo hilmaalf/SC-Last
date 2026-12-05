@@ -8,9 +8,11 @@ import LiveQueueFilterBar, { filterQueueRows } from '../../components/LiveQueueF
 export default function CustomerAntreanView({
   onOpenTicket,
   onCancelTicket,
+  refreshKey = 0,
 }: {
   onOpenTicket?: (ticket: any) => void;
   onCancelTicket?: (ticket: { id: string; nomor: string; jam_mulai: string; tanggal?: string; harga?: number }) => void;
+  refreshKey?: number;
 }) {
   const { user } = useAuth();
   const userName = user?.fullName || 'Pelanggan';
@@ -53,7 +55,7 @@ export default function CustomerAntreanView({
     fetchLive();
     const timer = setInterval(fetchLive, 10000);
     return () => clearInterval(timer);
-  }, [fetchLive]);
+  }, [fetchLive, refreshKey]);
 
   const activeServing = queueData.find((q) => String(q.status).toLowerCase() === 'dilayani');
   const myTicket = queueData.find(
@@ -70,7 +72,7 @@ export default function CustomerAntreanView({
     if (s === 'dilayani') return 'bg-white text-neutral-900 font-black';
     if (s === 'dipanggil') return 'bg-blue-400 text-neutral-900 font-bold';
     if (s === 'selesai') return 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-    if (s === 'batal') return 'bg-rose-500/20 text-rose-300 border border-rose-500/30';
+    if (s === 'batal') return 'bg-[#9e3546]/20 text-[#f0c4cb] border border-[#c97885]/40';
     if (s === 'skip') return 'bg-slate-600/30 text-slate-300 border border-white/10';
     return 'bg-[#2a3647] text-slate-200 border border-white/10';
   };
@@ -99,10 +101,9 @@ export default function CustomerAntreanView({
 
         {/* Operational Suspension Notice Banner if closed */}
         {!meta.buka && (
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#201518]/95 border border-rose-500/40 text-rose-200 text-xs shadow-lg">
-            <span className="material-symbols-outlined text-rose-400 text-xl shrink-0">pause_circle</span>
+          <div className="flex items-center p-3.5 rounded-xl bg-[#362736]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs shadow-lg">
             <div>
-              <span className="font-headline font-black uppercase tracking-wider text-rose-300 mr-2">
+              <span className="font-headline font-black uppercase tracking-wider text-[#f0c4cb] mr-2">
                 Pemberitahuan:
               </span>
               <span className="text-slate-200">
@@ -116,7 +117,6 @@ export default function CustomerAntreanView({
         <div className="metallic-glass rounded-2xl p-5 sm:p-7 bg-[#1c2432]/95 border border-white/20 shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#50667f]/30 text-[#9cb4cc] border border-[#728aa6]/40">
-              <span className="material-symbols-outlined text-[13px]">schedule</span>
               <span>Jam Operasional: {jamBukaTampil} - {jamTutupTampil} WIB</span>
             </span>
             <h2 className="font-headline text-xl sm:text-3xl font-black text-white uppercase">
@@ -156,14 +156,19 @@ export default function CustomerAntreanView({
             <div className="space-y-0.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300">TIKET AKTIF ANDA</span>
               <p className="text-sm font-bold text-white">
-                {myTicket.nomor} — {myTicket.treatment} ({myTicket.jam_mulai} - {myTicket.jam_selesai} WIB)
+                {myTicket.nomor} — {myTicket.treatment}
               </p>
             </div>
             <div className="flex items-center gap-2">
               {onOpenTicket && (
                 <button
                   type="button"
-                  onClick={() => onOpenTicket(myTicket)}
+                  onClick={() =>
+                    onOpenTicket({
+                      ...myTicket,
+                      tanggal: myTicket.tanggal || meta.tanggal || selectedDate,
+                    })
+                  }
                   className="px-4 py-2 rounded-xl bg-white text-neutral-900 font-headline font-bold text-xs uppercase tracking-wider cursor-pointer"
                 >
                   Detail Tiket
@@ -181,7 +186,7 @@ export default function CustomerAntreanView({
                       harga: myTicket.harga,
                     })
                   }
-                  className="px-4 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-headline font-bold text-xs uppercase tracking-wider cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#9e3546]/20 hover:bg-[#9e3546]/35 border border-[#c97885]/40 text-[#f0c4cb] font-headline font-bold text-xs uppercase tracking-wider cursor-pointer transition-all active:scale-95"
                 >
                   Batalkan
                 </button>

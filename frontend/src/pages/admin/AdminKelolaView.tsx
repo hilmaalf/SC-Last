@@ -243,14 +243,14 @@ export default function AdminKelolaView() {
         <div
           className={`p-3.5 rounded-xl text-xs flex items-center justify-between gap-3 shadow-lg border ${
             notice.variant === 'danger'
-              ? 'bg-[#36161e]/95 border-[#b86775]/45 text-rose-100'
+              ? 'bg-[#28151a]/95 border-[#c97885]/40 text-[#f0c4cb]'
               : 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
           }`}
         >
           <div className="flex items-center gap-2">
             <span
               className={`material-symbols-outlined text-[18px] ${
-                notice.variant === 'danger' ? 'text-[#e59aa6]' : 'text-emerald-400'
+                notice.variant === 'danger' ? 'text-[#e08a98]' : 'text-emerald-400'
               }`}
             >
               {notice.variant === 'danger' ? 'block' : 'check_circle'}
@@ -260,7 +260,7 @@ export default function AdminKelolaView() {
           <button
             type="button"
             onClick={() => setNotice(null)}
-            className={`${notice.variant === 'danger' ? 'text-[#e59aa6]' : 'text-emerald-400'} hover:text-white cursor-pointer`}
+            className={`${notice.variant === 'danger' ? 'text-[#e08a98]' : 'text-emerald-400'} hover:text-white cursor-pointer`}
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -268,15 +268,15 @@ export default function AdminKelolaView() {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs flex items-center justify-between gap-3 shadow-lg">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs flex items-center justify-between gap-3 shadow-lg">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-rose-400 text-[18px]">error</span>
+            <span className="material-symbols-outlined text-[#e08a98] text-[18px]">error</span>
             <span>{error}</span>
           </div>
           <button
             type="button"
             onClick={() => setError('')}
-            className="text-rose-400 hover:text-white cursor-pointer"
+            className="text-[#e08a98] hover:text-white cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
           </button>
@@ -285,36 +285,36 @@ export default function AdminKelolaView() {
 
       {/* Kartu Ringkasan Statistik */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-        <div className="metallic-glass rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between">
+        <div className="metallic-glass rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Admin</div>
             <div className="text-2xl font-black text-white font-headline mt-0.5">{totalAdmins}</div>
           </div>
         </div>
 
-        <div className="metallic-glass rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between">
+        <div className="metallic-glass group rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Admin Aktif</div>
             <div className="text-2xl font-black text-white font-headline mt-0.5">{activeAdmins}</div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 border border-emerald-500/30">
+          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-300 border border-emerald-500/30 transition-transform duration-300 group-hover:scale-110">
             <span className="material-symbols-outlined text-[20px]">verified_user</span>
           </div>
         </div>
 
-        <div className="metallic-glass rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between">
+        <div className="metallic-glass group rounded-2xl p-4 bg-[#18212c]/95 border border-white/15 shadow-xl flex items-center justify-between transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Admin Nonaktif</div>
             <div className="text-2xl font-black text-white font-headline mt-0.5">{inactiveAdmins}</div>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-300 border border-rose-500/30">
+          <div className="w-10 h-10 rounded-xl bg-[#9e3546]/20 flex items-center justify-center text-[#e08a98] border border-[#c97885]/40 transition-transform duration-300 group-hover:scale-110">
             <span className="material-symbols-outlined text-[20px]">block</span>
           </div>
         </div>
       </div>
 
       {/* Toolbar Filter & Pencarian */}
-      <div className="metallic-glass rounded-2xl p-3.5 bg-[#18212c]/90 border border-white/15 shadow-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="metallic-glass rounded-2xl p-3.5 bg-[#18212c]/90 border border-white/15 shadow-xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_20px_45px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.16)]">
         <div className="relative flex-1 max-w-md">
           <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">
             search
@@ -333,7 +333,7 @@ export default function AdminKelolaView() {
             <button
               type="button"
               onClick={() => setFilterStatus('all')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer active:scale-95 ${
                 filterStatus === 'all'
                   ? 'bg-white text-neutral-900 shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -344,7 +344,7 @@ export default function AdminKelolaView() {
             <button
               type="button"
               onClick={() => setFilterStatus('true')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer active:scale-95 ${
                 filterStatus === 'true'
                   ? 'bg-emerald-500 text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -355,9 +355,9 @@ export default function AdminKelolaView() {
             <button
               type="button"
               onClick={() => setFilterStatus('false')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase transition-all cursor-pointer active:scale-95 ${
                 filterStatus === 'false'
-                  ? 'bg-rose-500 text-white shadow-sm'
+                  ? 'bg-[#9e3546] text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -369,7 +369,7 @@ export default function AdminKelolaView() {
             type="button"
             onClick={fetchAdmins}
             title="Refresh Data"
-            className="p-2 rounded-xl bg-white/10 text-slate-300 hover:text-white hover:bg-white/20 transition-all cursor-pointer border border-white/10"
+            className="p-2 rounded-xl bg-white/10 text-slate-300 hover:text-white hover:bg-white/20 transition-all cursor-pointer border border-white/10 active:scale-95"
           >
             <span className={`material-symbols-outlined text-[18px] ${loading ? 'animate-spin' : ''}`}>
               refresh
@@ -379,7 +379,7 @@ export default function AdminKelolaView() {
       </div>
 
       {/* Tabel Utama Admin */}
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         {loading ? (
           <div className="p-12 text-center text-slate-400 text-sm flex flex-col items-center justify-center gap-2">
             <span className="material-symbols-outlined text-3xl animate-spin text-[#a7c9f8]">progress_activity</span>
@@ -450,12 +450,12 @@ export default function AdminKelolaView() {
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                           adm.is_active
                             ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shadow-[0_0_10px_rgba(52,211,153,0.15)]'
-                            : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                            : 'bg-[#9e3546]/20 text-[#f0c4cb] border border-[#c97885]/40'
                         }`}
                       >
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
-                            adm.is_active ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-rose-400'
+                            adm.is_active ? 'bg-emerald-400 shadow-[0_0_6px_#34d399]' : 'bg-[#e08a98]'
                           }`}
                         />
                         {adm.is_active ? 'Aktif' : 'Nonaktif'}
@@ -468,7 +468,7 @@ export default function AdminKelolaView() {
                       <button
                         type="button"
                         onClick={() => promptToggleStatus(adm)}
-                        className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all duration-200 border bg-[#273f5b]/80 hover:bg-[#314e70] text-[#e2ecf5] border-[#5f80a8]/50"
+                        className="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all duration-200 border bg-[#273f5b]/80 hover:bg-[#314e70] text-[#e2ecf5] border-[#5f80a8]/50 active:scale-95"
                       >
                         {adm.is_active ? 'Nonaktifkan' : 'Aktifkan'}
                       </button>
@@ -487,7 +487,7 @@ export default function AdminKelolaView() {
                           setShowEditModal(true);
                         }}
                         title="Edit Nama, Email & WhatsApp"
-                        className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer border border-white/10 transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer border border-white/10 transition-all active:scale-95"
                       >
                         Edit
                       </button>
@@ -498,7 +498,7 @@ export default function AdminKelolaView() {
                         onClick={() => handleResetPassword(adm)}
                         disabled={resettingId === adm.id || !adm.is_active}
                         title="Kirim tautan reset password ke email admin"
-                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white text-xs font-bold cursor-pointer border border-white/10 transition-colors disabled:opacity-40 disabled:cursor-not-allowed align-middle inline-flex items-center"
+                        className="p-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white text-xs font-bold cursor-pointer border border-white/10 transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed align-middle inline-flex items-center"
                       >
                         <span className={`material-symbols-outlined text-[16px] ${resettingId === adm.id ? 'animate-spin' : ''}`}>
                           lock_reset
@@ -529,7 +529,7 @@ export default function AdminKelolaView() {
             </div>
 
             {addError && (
-              <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {addError}
               </div>
             )}
@@ -537,7 +537,7 @@ export default function AdminKelolaView() {
             <form noValidate onSubmit={handleAddSubmit} className="space-y-3.5">
               <div>
                 <label className="block text-[11px] font-headline uppercase font-bold text-slate-300 mb-1">
-                  Username <span className="text-rose-400">*</span>
+                  Username <span className="text-[#e08a98]">*</span>
                 </label>
                 <input
                   type="text"
@@ -552,7 +552,7 @@ export default function AdminKelolaView() {
 
               <div>
                 <label className="block text-[11px] font-headline uppercase font-bold text-slate-300 mb-1">
-                  Nama Lengkap <span className="text-rose-400">*</span>
+                  Nama Lengkap <span className="text-[#e08a98]">*</span>
                 </label>
                 <input
                   type="text"
@@ -566,7 +566,7 @@ export default function AdminKelolaView() {
 
               <div>
                 <label className="block text-[11px] font-headline uppercase font-bold text-slate-300 mb-1">
-                  Alamat Email <span className="text-rose-400">*</span>
+                  Alamat Email <span className="text-[#e08a98]">*</span>
                 </label>
                 <input
                   type="email"
@@ -580,7 +580,7 @@ export default function AdminKelolaView() {
 
               <div>
                 <label className="block text-[11px] font-headline uppercase font-bold text-slate-300 mb-1">
-                  Nomor WhatsApp <span className="text-rose-400">*</span>
+                  Nomor WhatsApp <span className="text-[#e08a98]">*</span>
                 </label>
                 <input
                   type="text"
@@ -642,7 +642,7 @@ export default function AdminKelolaView() {
             </div>
 
             {editError && (
-              <div className="p-3 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {editError}
               </div>
             )}
@@ -715,7 +715,7 @@ export default function AdminKelolaView() {
             <div
               className={`w-12 h-12 rounded-2xl mx-auto flex items-center justify-center border shadow-lg ${
                 targetAdmin.is_active
-                  ? 'bg-[#2b1f23] text-[#d6a5ab] border-[#a87f87]/40'
+                  ? 'bg-[#28151a] text-[#e08a98] border-[#c97885]/40'
                   : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
               }`}
             >
@@ -753,7 +753,7 @@ export default function AdminKelolaView() {
                 disabled={statusSubmitting}
                 className={`px-5 py-2 rounded-xl text-xs font-headline font-black uppercase tracking-wider shadow-lg cursor-pointer transition-all ${
                   targetAdmin.is_active
-                    ? 'bg-[#9e3546] hover:bg-[#af3e50] border border-[#d68894]/25 text-white'
+                    ? 'bg-[#9e3546] hover:bg-[#b03f52] border border-[#c97885]/40 text-white'
                     : 'bg-emerald-600 hover:bg-emerald-500 text-white'
                 } disabled:opacity-50`}
               >

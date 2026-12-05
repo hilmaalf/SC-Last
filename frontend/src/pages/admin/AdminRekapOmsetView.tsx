@@ -233,13 +233,13 @@ export default function AdminRekapOmsetView() {
             onChange={(e) => {
               if (e.target.value) setTanggal(e.target.value);
             }}
-            className="h-10 px-3 rounded-xl bg-[#1c2432] border border-white/15 text-white text-xs font-bold [color-scheme:dark] cursor-pointer"
+            className="h-10 px-3 rounded-xl bg-[#1c2432] border border-white/15 hover:border-slate-300/35 text-white text-xs font-bold [color-scheme:dark] cursor-pointer transition-all focus:outline-none focus:border-[#9cb4cc]"
           />
         </div>
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
           {error}
         </div>
       )}
@@ -257,7 +257,7 @@ export default function AdminRekapOmsetView() {
 
       {/* Ringkasan */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
             Total Omset ({periodSuffix})
           </span>
@@ -265,13 +265,13 @@ export default function AdminRekapOmsetView() {
             Rp {totalOmset.toLocaleString('id-ID')}
           </div>
         </div>
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
             Layanan Selesai ({periodSuffix})
           </span>
           <div className="font-headline font-black text-2xl mt-1 tabular-nums">{transactions.length}</div>
         </div>
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
             Rata-rata Transaksi / Cust
           </span>
@@ -282,7 +282,7 @@ export default function AdminRekapOmsetView() {
       </div>
 
       {/* Tabel Transaksi + Search Bar */}
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         <div className="px-5 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
             <span className="material-symbols-outlined text-[18px] text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">

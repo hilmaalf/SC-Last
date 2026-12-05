@@ -326,7 +326,7 @@ export const forgotPassword = async (req: Request, res: Response): Promise<void>
           buatTokenReset(c, acc.role, acc.id, RESET_MENIT)
         );
 
-        const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+        const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').trim().replace(/\/+$/, '');
         sendResetEmail(email, `${frontendUrl}/reset-password?token=${token}`).catch((err) =>
           console.error('Gagal mengirim email reset:', err)
         );

@@ -116,7 +116,7 @@ export default function Navbar({ onLoginClick, onLogout }) {
                             type="button"
                             onClick={onLogout}
                             title="Keluar Sesi"
-                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-rose-300 hover:text-rose-200 hover:bg-rose-500/20 hover:border-rose-500/40 transition-all cursor-pointer"
+                            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#e08a98] hover:text-[#f0c4cb] hover:bg-[#9e3546]/25 hover:border-[#c97885]/40 transition-all cursor-pointer"
                         >
                             <span className="material-symbols-outlined text-[15px] sm:text-[17px]">logout</span>
                         </button>

@@ -416,7 +416,7 @@ export default function AdminJadwalLiburView() {
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
           {error}
         </div>
       )}
@@ -424,7 +424,7 @@ export default function AdminJadwalLiburView() {
       {notice && (
         <div
           className={`p-3.5 rounded-xl border text-xs space-y-2 ${notice.variant === 'danger'
-              ? 'bg-[#2b151a]/95 border-[#d68894]/40 text-rose-200'
+              ? 'bg-[#28151a]/95 border-[#c97885]/40 text-[#f0c4cb]'
               : 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
             }`}
         >
@@ -456,7 +456,7 @@ export default function AdminJadwalLiburView() {
       {/* Top 2 Columns: Status Penerimaan & Atur Libur Khusus */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Card 1: GERBANG ANTREAN / STATUS PENERIMAAN SAAT INI */}
-        <div className="lg:col-span-5 lg:min-h-[468px] flex flex-col justify-between metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-5 text-white">
+        <div className="lg:col-span-5 lg:min-h-[468px] flex flex-col justify-between metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-5 text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_24px_50px_rgba(0,0,0,0.4),0_0_24px_rgba(155,183,212,0.2)]">
           <div>
             <span className="block text-[10px] font-headline font-bold uppercase tracking-widest text-slate-400">
               GERBANG ANTREAN
@@ -466,7 +466,7 @@ export default function AdminJadwalLiburView() {
             </h2>
           </div>
 
-          <div className="rounded-xl bg-[#101620] border border-white/10 p-4 sm:p-5 space-y-3.5">
+          <div className="rounded-xl bg-[#101620] border border-white/10 p-4 sm:p-5 space-y-3.5 transition-all duration-200 ease-out hover:border-slate-300/35 hover:bg-[#131b28] hover:shadow-[0_10px_24px_rgba(0,0,0,0.35),0_0_16px_rgba(155,183,212,0.15)] active:scale-[0.99]">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="font-headline font-bold text-xs sm:text-sm text-white">
@@ -482,7 +482,7 @@ export default function AdminJadwalLiburView() {
               <div className="flex items-center gap-2 shrink-0">
                 <span
                   className={`px-2 py-0.5 rounded text-[9px] font-headline font-black uppercase tracking-wider border ${isClosedManuallyToday
-                      ? 'bg-[#9e3546]/25 text-rose-200 border-[#d68894]/40'
+                      ? 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40'
                       : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
                     }`}
                 >
@@ -513,7 +513,7 @@ export default function AdminJadwalLiburView() {
               <span
                 className={
                   isClosedManuallyToday
-                    ? 'text-rose-400'
+                    ? 'text-[#e08a98]'
                     : bukaSekarang
                       ? 'text-emerald-400'
                       : 'text-[#9cb4cc]'
@@ -541,8 +541,8 @@ export default function AdminJadwalLiburView() {
               </span>
             </div>
 
-            <div className="rounded-xl bg-[#101620] border border-white/10 divide-y divide-white/5 text-xs">
-              <div className="px-4 py-3.5 flex items-center justify-between gap-2">
+            <div className="rounded-xl bg-[#101620] border border-white/10 divide-y divide-white/5 text-xs transition-all duration-200 ease-out hover:border-slate-300/35 hover:shadow-[0_10px_24px_rgba(0,0,0,0.35),0_0_16px_rgba(155,183,212,0.15)]">
+              <div className="px-4 py-3.5 flex items-center justify-between gap-2 transition-colors hover:bg-white/[0.04]">
                 <div className="flex items-center gap-2.5 font-headline font-bold text-white">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                   <span>RABU – SABTU</span>
@@ -557,7 +557,7 @@ export default function AdminJadwalLiburView() {
                 </div>
               </div>
               {['MINGGU', 'SENIN', 'SELASA'].map((dayName) => (
-                <div key={dayName} className="px-4 py-3 flex items-center justify-between gap-2 text-slate-300">
+                <div key={dayName} className="px-4 py-3 flex items-center justify-between gap-2 text-slate-300 transition-colors hover:bg-white/[0.04]">
                   <div className="flex items-center gap-2.5 font-headline font-bold text-slate-200">
                     <span className="w-2 h-2 rounded-full bg-slate-500" />
                     <span>{dayName}</span>
@@ -575,7 +575,7 @@ export default function AdminJadwalLiburView() {
         <form
           noValidate
           onSubmit={handleApplyHoliday}
-          className="lg:col-span-7 metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-4 text-white"
+          className="lg:col-span-7 metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-4 text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_24px_50px_rgba(0,0,0,0.4),0_0_24px_rgba(155,183,212,0.2)]"
         >
           <div>
             <span className="block text-[10px] font-headline font-bold uppercase tracking-widest text-slate-400">
@@ -587,15 +587,15 @@ export default function AdminJadwalLiburView() {
           </div>
 
           {formError && (
-            <div className="p-3.5 rounded-xl bg-[#36161e]/95 border border-[#b86775]/45 text-rose-100 text-xs flex items-center justify-between gap-3 shadow-lg">
+            <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs flex items-center justify-between gap-3 shadow-lg">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#e59aa6]">error</span>
+                <span className="material-symbols-outlined text-[18px] text-[#e08a98]">error</span>
                 <span>{formError}</span>
               </div>
               <button
                 type="button"
                 onClick={() => setFormError('')}
-                className="text-[#e59aa6] hover:text-white cursor-pointer"
+                className="text-[#e08a98] hover:text-white cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[16px]">close</span>
               </button>
@@ -680,7 +680,7 @@ export default function AdminJadwalLiburView() {
             </span>
           </div>
 
-          <div className="rounded-xl bg-[#101620] border border-white/10 px-4 py-3">
+          <div className="rounded-xl bg-[#101620] border border-white/10 px-4 py-3 transition-all duration-200 ease-out hover:border-slate-300/35 hover:bg-[#131b28] hover:shadow-[0_8px_20px_rgba(0,0,0,0.35)] active:scale-[0.99]">
             <div className="flex items-center justify-between gap-3">
               <span className="text-xs font-bold text-slate-200">
                 Tampilkan Banner di Layar Pelanggan
@@ -689,7 +689,7 @@ export default function AdminJadwalLiburView() {
                 <span
                   className={`px-2 py-0.5 rounded text-[9px] font-headline font-black uppercase tracking-wider border ${showBanner
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
-                      : 'bg-[#9e3546]/25 text-rose-200 border-[#d68894]/40'
+                      : 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40'
                     }`}
                 >
                   {showBanner ? 'AKTIF' : 'NON-AKTIF'}
@@ -717,14 +717,14 @@ export default function AdminJadwalLiburView() {
               <button
                 type="button"
                 onClick={handleResetDraft}
-                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-headline font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-headline font-bold uppercase tracking-wider text-slate-300 hover:text-white cursor-pointer transition-all active:scale-95"
               >
                 RESET DRAFT
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-headline font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all active:scale-95 disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-headline font-black text-xs uppercase tracking-wider shadow-lg cursor-pointer transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
               >
                 <span className="material-symbols-outlined text-[16px]">check_circle</span>
                 <span>{submitting ? 'MEMPROSES...' : 'TERAPKAN LIBUR'}</span>
@@ -739,7 +739,7 @@ export default function AdminJadwalLiburView() {
       </div>
 
       {/* Bottom Table: RIWAYAT & RENCANA LIBUR KHUSUS */}
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         <div className="px-5 py-4 border-b border-white/10 flex items-center justify-between gap-3">
           <h3 className="font-headline font-black text-xs sm:text-sm text-white uppercase tracking-wider">
             RIWAYAT &amp; RENCANA LIBUR KHUSUS ({closedDates.length})
@@ -786,11 +786,11 @@ export default function AdminJadwalLiburView() {
                         <span
                           className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-headline font-black uppercase tracking-wider border ${isBannerActive
                               ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
-                              : 'bg-[#9e3546]/20 text-rose-200 border-[#d68894]/35'
+                              : 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40'
                             }`}
                         >
                           <span
-                            className={`w-1.5 h-1.5 rounded-full ${isBannerActive ? 'bg-emerald-400' : 'bg-rose-400'
+                            className={`w-1.5 h-1.5 rounded-full ${isBannerActive ? 'bg-emerald-400' : 'bg-[#e08a98]'
                               }`}
                           />
                           <span>{isBannerActive ? 'AKTIF' : 'NON-AKTIF'}</span>
@@ -804,7 +804,7 @@ export default function AdminJadwalLiburView() {
                               disabled={isPast}
                               title={isPast ? 'Tanggal yang sudah lewat tidak dapat dibuka kembali' : 'Buka Kembali'}
                               onClick={() => handleReopenDate(d.tanggal)}
-                              className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
+                              className="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-200 text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed"
                             >
                               Buka Kembali
                             </button>
@@ -813,7 +813,7 @@ export default function AdminJadwalLiburView() {
                               disabled={isPast}
                               title={isPast ? 'Tanggal yang sudah lewat tidak dapat diubah' : 'Edit'}
                               onClick={() => openEditModal(d)}
-                              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-colors disabled:opacity-35 disabled:cursor-not-allowed"
+                              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed"
                             >
                               Edit
                             </button>
@@ -822,7 +822,7 @@ export default function AdminJadwalLiburView() {
                               onClick={() => setDeletingItem(d)}
                               title="Hapus"
                               aria-label={`Hapus libur ${d.tanggal}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#9e3546]/25 hover:bg-[#9e3546]/45 border border-[#d68894]/35 text-rose-200 text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-colors"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#9e3546]/20 hover:bg-[#9e3546]/35 border border-[#c97885]/40 text-[#f0c4cb] text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all active:scale-95"
                             >
                               <span className="material-symbols-outlined text-[15px]">delete</span>
                               <span>Hapus</span>
@@ -867,7 +867,7 @@ export default function AdminJadwalLiburView() {
             </div>
 
             {editError && (
-              <div className="p-3 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {editError}
               </div>
             )}
@@ -921,7 +921,7 @@ export default function AdminJadwalLiburView() {
                   <span
                     className={`px-2 py-0.5 rounded text-[9px] font-headline font-black uppercase border ${editBannerAktif
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35'
-                        : 'bg-[#9e3546]/25 text-rose-200 border-[#d68894]/40'
+                        : 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40'
                       }`}
                   >
                     {editBannerAktif ? 'AKTIF' : 'NON-AKTIF'}
@@ -974,7 +974,7 @@ export default function AdminJadwalLiburView() {
             className="w-full max-w-sm rounded-2xl bg-[#1c2432] border border-white/20 p-6 text-white space-y-4 shadow-2xl text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#2b1f23] text-[#d6a5ab] border border-[#a87f87]/40 shadow-lg">
+            <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#28151a] text-[#e08a98] border border-[#c97885]/40 shadow-lg">
               <span className="material-symbols-outlined text-[26px]">delete_forever</span>
             </div>
             <div>
@@ -998,7 +998,7 @@ export default function AdminJadwalLiburView() {
                 type="button"
                 disabled={deleting}
                 onClick={handleDeleteHoliday}
-                className="h-10 rounded-xl bg-[#9e3546] hover:bg-[#af3e50] border border-[#d68894]/25 text-white font-headline font-black text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                className="h-10 rounded-xl bg-[#9e3546] hover:bg-[#b03f52] border border-[#c97885]/40 text-white font-headline font-black text-xs uppercase tracking-wider cursor-pointer disabled:opacity-50"
               >
                 {deleting ? 'Menghapus...' : 'Ya, Hapus'}
               </button>

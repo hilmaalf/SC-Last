@@ -194,7 +194,7 @@ export default function OmsetTrendChart({
   }, [activePoint]);
 
   return (
-    <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-5">
+    <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-5 transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
       {/* Header & Toggle Pills */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
@@ -212,7 +212,7 @@ export default function OmsetTrendChart({
             <button
               type="button"
               onClick={() => onMetricChange('omset')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer active:scale-95 ${
                 metric === 'omset'
                   ? 'bg-white text-neutral-900 font-black shadow-sm'
                   : 'text-slate-300 hover:text-white font-bold'
@@ -223,7 +223,7 @@ export default function OmsetTrendChart({
             <button
               type="button"
               onClick={() => onMetricChange('trx')}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer active:scale-95 ${
                 metric === 'trx'
                   ? 'bg-white text-neutral-900 font-black shadow-sm'
                   : 'text-slate-300 hover:text-white font-bold'
@@ -244,7 +244,7 @@ export default function OmsetTrendChart({
                 key={p.id}
                 type="button"
                 onClick={() => onPeriodChange(p.id)}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-headline uppercase tracking-wider transition-all cursor-pointer active:scale-95 ${
                   period === p.id
                     ? 'bg-white text-neutral-900 font-black shadow-sm'
                     : 'text-slate-300 hover:text-white font-bold'

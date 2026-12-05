@@ -63,8 +63,8 @@ export default function HeroSection() {
                             <span>{studio.kota}</span>
                         </div>
                         {isQueueClosed ? (
-                            <div className="inline-flex items-center gap-2 rounded-full border border-rose-400/40 bg-rose-950/80 backdrop-blur-sm px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-semibold tracking-wide text-rose-200 shadow-[0_0_15px_rgba(244,63,94,0.3)] animate-pulse">
-                                <span className="h-2 sm:h-2.5 w-2 sm:w-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_#f43f5e]" />
+                            <div className="inline-flex items-center gap-2 rounded-full border border-[#c97885]/40 bg-[#28151a]/90 backdrop-blur-sm px-3.5 sm:px-4 py-1 text-[11px] sm:text-xs font-semibold tracking-wide text-[#f0c4cb] shadow-[0_0_15px_rgba(158,53,70,0.35)] animate-pulse">
+                                <span className="h-2 sm:h-2.5 w-2 sm:w-2.5 rounded-full bg-[#e08a98] shadow-[0_0_8px_#e08a98]" />
                                 <span>ANTREAN DITUTUP SEMENTARA</span>
                             </div>
                         ) : (
@@ -95,8 +95,8 @@ export default function HeroSection() {
                     {/* Live Status Card */}
                     <div className="metallic-glass w-full max-w-xl rounded-xl sm:rounded-2xl p-3.5 sm:p-6 text-white transition-all duration-300 hover:scale-[1.01] hover:border-blue-400/40 hover:shadow-[0_16px_40px_rgba(0,0,0,0.35),0_0_24px_rgba(73,156,245,0.2)] group">
                         {isQueueClosed && (
-                            <div className="mb-2 sm:mb-2.5 flex items-center gap-2 rounded-lg bg-rose-500/15 border border-rose-400/30 px-2.5 sm:px-3 py-1 sm:py-1.5 text-rose-200">
-                                <span className="material-symbols-outlined text-sm sm:text-base text-rose-400 shrink-0">info</span>
+                            <div className="mb-2 sm:mb-2.5 flex items-center gap-2 rounded-lg bg-[#9e3546]/20 border border-[#c97885]/40 px-2.5 sm:px-3 py-1 sm:py-1.5 text-[#f0c4cb]">
+                                <span className="material-symbols-outlined text-sm sm:text-base text-[#e08a98] shrink-0">info</span>
                                 <span className="font-semibold text-[10px] sm:text-xs">
                                     Penerimaan nomor antrean baru sedang ditangguhkan sementara (Studio Penuh / Istirahat).
                                 </span>

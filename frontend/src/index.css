@@ -9,8 +9,11 @@
 
   --color-primary: #fdfdfc;
   --color-secondary: #a7c9f8;
+  /* biru muda */
   --color-secondary-container: #274b73;
+  /* biru tua */
   --color-on-secondary-container: #99bbe9;
+  /* biru muda tp tuaan dikit*/
   --color-surface: #141313;
   --color-surface-container: #201f1f;
   --color-surface-container-high: #2b2a2a;
@@ -21,7 +24,7 @@
   --color-on-surface-variant: #c4c7c8;
   --color-outline: #8e9192;
   --color-outline-variant: #444748;
-  --color-error: #ffb4ab;
+  --color-error: #b85454;
   --color-on-primary: #2f3131;
 }
 
@@ -43,18 +46,22 @@ html {
   width: 9px;
   height: 9px;
 }
+
 ::-webkit-scrollbar-track {
   background: rgba(0, 0, 0, 0.08);
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(100, 116, 139, 0.5);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(71, 85, 105, 0.8);
 }
+
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(100, 116, 139, 0.5) rgba(0, 0, 0, 0.08);
@@ -62,8 +69,8 @@ html {
 
 /* Cegah browser mengubah warna background input saat autocomplete / autofill / focus */
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   -webkit-box-shadow: 0 0 0 1000px #0f141c inset !important;
   -webkit-text-fill-color: #ffffff !important;
@@ -76,6 +83,7 @@ input:-webkit-autofill:active {
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -101,11 +109,16 @@ input:-webkit-autofill:active {
     radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
     /* Gradasi semi-aluminium menyambung dari atas (silver aluminium) ke bawah (deep gunmetal) */
     linear-gradient(180deg,
-      #dbe1e8 0%,     /* Beranda / Hero: silver aluminium cerah */
-      #c4cbcd 26%,    /* Pricelist: titanium aluminium */
-      #a6aebb 52%,    /* Antrean: mid steel aluminium */
-      #89919e 78%,    /* About Us awal: dark slate aluminium */
-      #6c7380 100%    /* About Us & Footer: brushed deep aluminium */
+      #dbe1e8 0%,
+      /* Beranda / Hero: silver aluminium cerah */
+      #c4cbcd 26%,
+      /* Pricelist: titanium aluminium */
+      #a6aebb 52%,
+      /* Antrean: mid steel aluminium */
+      #89919e 78%,
+      /* About Us awal: dark slate aluminium */
+      #6c7380 100%
+      /* About Us & Footer: brushed deep aluminium */
     ),
     /* Tekstur brushed aluminium conical */
     url('/metallic-bg.jpg');
@@ -119,23 +132,19 @@ input:-webkit-autofill:active {
   position: fixed;
   inset: 0;
   z-index: 20;
-  background: radial-gradient(
-    600px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.05) 35%,
-    transparent 70%
-  );
+  background: radial-gradient(600px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 35%,
+      transparent 70%);
   mix-blend-mode: overlay;
 }
 
 @media (max-width: 768px) {
   .cursor-spotlight-overlay {
-    background: radial-gradient(
-      320px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      transparent 75%
-    );
+    background: radial-gradient(320px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.08) 40%,
+        transparent 75%);
   }
 }
 
@@ -159,11 +168,16 @@ input:-webkit-autofill:active {
     radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
     /* Gradasi semi-aluminium vertikal */
     linear-gradient(180deg,
-      #dbe1e8 0%,     /* silver aluminium cerah */
-      #c4cbcd 26%,    /* titanium aluminium */
-      #a6aebb 52%,    /* mid steel aluminium */
-      #89919e 78%,    /* dark slate aluminium */
-      #6c7380 100%    /* brushed deep aluminium */
+      #dbe1e8 0%,
+      /* silver aluminium cerah */
+      #c4cbcd 26%,
+      /* titanium aluminium */
+      #a6aebb 52%,
+      /* mid steel aluminium */
+      #89919e 78%,
+      /* dark slate aluminium */
+      #6c7380 100%
+      /* brushed deep aluminium */
     ),
     /* Tekstur brushed aluminium conical */
     url('/metallic-bg.jpg');
@@ -200,11 +214,16 @@ input:-webkit-autofill:active {
       radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
       /* Gradasi semi-aluminium vertikal */
       linear-gradient(180deg,
-        #dbe1e8 0%,     /* silver aluminium cerah */
-        #c4cbcd 26%,    /* titanium aluminium */
-        #a6aebb 52%,    /* mid steel aluminium */
-        #89919e 78%,    /* dark slate aluminium */
-        #6c7380 100%    /* brushed deep aluminium */
+        #dbe1e8 0%,
+        /* silver aluminium cerah */
+        #c4cbcd 26%,
+        /* titanium aluminium */
+        #a6aebb 52%,
+        /* mid steel aluminium */
+        #89919e 78%,
+        /* dark slate aluminium */
+        #6c7380 100%
+        /* brushed deep aluminium */
       ),
       /* Tekstur brushed aluminium conical */
       url('/metallic-bg.jpg');

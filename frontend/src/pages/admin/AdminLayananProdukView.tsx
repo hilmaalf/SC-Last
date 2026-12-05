@@ -209,7 +209,7 @@ export default function AdminLayananProdukView() {
           <button
             type="button"
             onClick={openAdd}
-            className="px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg cursor-pointer hover:bg-neutral-800 flex items-center gap-1.5 self-start sm:self-auto"
+            className="px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg cursor-pointer hover:bg-neutral-800 hover:shadow-[0_10px_25px_rgba(0,0,0,0.35)] hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center gap-1.5 self-start sm:self-auto"
           >
             <span className="material-symbols-outlined text-[16px]">add</span>
             <span>Tambah Layanan</span>
@@ -221,7 +221,7 @@ export default function AdminLayananProdukView() {
         <div
           className={`p-3.5 rounded-xl border text-xs flex items-center justify-between gap-3 ${
             notice.variant === 'danger'
-              ? 'bg-[#2b151a]/95 border-[#d68894]/40 text-rose-200'
+              ? 'bg-[#28151a]/95 border-[#c97885]/40 text-[#f0c4cb]'
               : 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
           }`}
         >
@@ -230,7 +230,7 @@ export default function AdminLayananProdukView() {
             type="button"
             onClick={() => setNotice(null)}
             className={`cursor-pointer ${
-              notice.variant === 'danger' ? 'text-rose-300 hover:text-white' : 'text-emerald-400 hover:text-white'
+              notice.variant === 'danger' ? 'text-[#e08a98] hover:text-white' : 'text-emerald-400 hover:text-white'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
@@ -239,12 +239,12 @@ export default function AdminLayananProdukView() {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
           {error}
         </div>
       )}
 
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         {/* Toolbar Search & Filter Kategori */}
         <div className="px-5 py-4 border-b border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
@@ -279,10 +279,10 @@ export default function AdminLayananProdukView() {
                     key={opt.id}
                     type="button"
                     onClick={() => setCategoryFilter(opt.id)}
-                    className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+                    className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border active:scale-95 ${
                       active
                         ? 'bg-[#7b92ad]/30 text-white border-[#a4b8ce] shadow-[0_0_10px_rgba(156,180,204,0.35)]'
-                        : 'bg-[#101620] text-slate-300 border-white/10 hover:border-white/25 hover:text-white'
+                        : 'bg-[#101620] text-slate-300 border-white/10 hover:border-white/25 hover:text-white hover:-translate-y-0.5'
                     }`}
                   >
                     {opt.label}
@@ -344,7 +344,7 @@ export default function AdminLayananProdukView() {
                         <div className="text-[11px] text-slate-400 mt-0.5">{categoryName}</div>
                       </td>
                       <td className="px-4 py-4 text-center whitespace-nowrap">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#101620] border border-white/10 text-[11px] font-semibold text-slate-200 tabular-nums">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#101620] border border-white/10 group-hover:border-[#9cb4cc]/35 text-[11px] font-semibold text-slate-200 tabular-nums transition-colors">
                           {t.durasi} Menit
                         </span>
                       </td>
@@ -387,7 +387,7 @@ export default function AdminLayananProdukView() {
                               aria-label={`${t.is_active ? 'Nonaktifkan' : 'Aktifkan'} ${t.nama_treatment}`}
                               className={`w-9 h-9 rounded-xl border inline-flex items-center justify-center transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
                                 t.is_active
-                                  ? 'bg-white/10 hover:bg-[#9e3546]/35 border-white/10 hover:border-[#d68894]/40 text-slate-300 hover:text-rose-200'
+                                  ? 'bg-white/10 hover:bg-[#9e3546]/35 border-white/10 hover:border-[#c97885]/40 text-slate-300 hover:text-[#f0c4cb]'
                                   : 'bg-white/10 hover:bg-emerald-500/25 border-white/10 hover:border-emerald-400/40 text-slate-300 hover:text-emerald-200'
                               }`}
                             >
@@ -420,7 +420,7 @@ export default function AdminLayananProdukView() {
             </div>
 
             {modalError && (
-              <div className="p-3 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {modalError}
               </div>
             )}

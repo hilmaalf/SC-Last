@@ -261,7 +261,7 @@ export default function AdminInventarisView() {
     if (kondisi === 'Perlu Ganti') {
       return 'bg-amber-500/15 text-amber-300 border-amber-500/35';
     }
-    return 'bg-[#9e3546]/25 text-rose-200 border-[#d68894]/40';
+    return 'bg-[#9e3546]/20 text-[#f0c4cb] border-[#c97885]/40';
   };
 
   const handleDownloadCsv = () => {
@@ -319,7 +319,7 @@ export default function AdminInventarisView() {
         <div
           className={`p-3.5 rounded-xl border text-xs flex items-center justify-between gap-3 ${
             notice.variant === 'danger'
-              ? 'bg-[#2b151a]/95 border-[#d68894]/40 text-rose-200'
+              ? 'bg-[#28151a]/95 border-[#c97885]/40 text-[#f0c4cb]'
               : 'bg-emerald-950/90 border-emerald-500/40 text-emerald-200'
           }`}
         >
@@ -328,7 +328,7 @@ export default function AdminInventarisView() {
             type="button"
             onClick={() => setNotice(null)}
             className={`cursor-pointer ${
-              notice.variant === 'danger' ? 'text-rose-300 hover:text-white' : 'text-emerald-400 hover:text-white'
+              notice.variant === 'danger' ? 'text-[#e08a98] hover:text-white' : 'text-emerald-400 hover:text-white'
             }`}
           >
             <span className="material-symbols-outlined text-[16px]">close</span>
@@ -337,14 +337,14 @@ export default function AdminInventarisView() {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
           {error}
         </div>
       )}
 
       {/* 3 Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="block text-[10px] font-headline font-bold uppercase tracking-wider text-slate-400">
             TOTAL ITEM
           </span>
@@ -352,7 +352,7 @@ export default function AdminInventarisView() {
             {items.length}
           </div>
         </div>
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="block text-[10px] font-headline font-bold uppercase tracking-wider text-slate-400">
             KONDISI BAIK
           </span>
@@ -360,7 +360,7 @@ export default function AdminInventarisView() {
             {baikCount}
           </div>
         </div>
-        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white">
+        <div className="metallic-glass rounded-2xl p-5 bg-[#1c2432]/95 border border-white/15 shadow-xl text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4),0_0_20px_rgba(155,183,212,0.2)] active:scale-[0.98]">
           <span className="block text-[10px] font-headline font-bold uppercase tracking-wider text-slate-400">
             RUSAK / PERLU GANTI
           </span>
@@ -381,7 +381,7 @@ export default function AdminInventarisView() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari nama barang atau kategori..."
-            className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#1c2432]/95 border border-white/15 text-xs sm:text-sm text-white placeholder:text-slate-400 shadow-md focus:outline-none focus:border-[#9cb4cc]"
+            className="w-full h-11 pl-10 pr-10 rounded-xl bg-[#1c2432]/95 border border-white/15 hover:border-slate-300/35 text-xs sm:text-sm text-white placeholder:text-slate-400 shadow-md transition-all focus:outline-none focus:border-[#9cb4cc]"
           />
           {searchQuery && (
             <button
@@ -400,7 +400,7 @@ export default function AdminInventarisView() {
             aria-label="Filter berdasarkan kategori"
             value={kategoriFilter}
             onChange={(e) => setKategoriFilter(e.target.value)}
-            className="h-11 px-3.5 rounded-xl bg-[#1c2432]/95 border border-white/15 text-xs font-bold text-white shadow-md cursor-pointer focus:outline-none focus:border-[#9cb4cc]"
+            className="h-11 px-3.5 rounded-xl bg-[#1c2432]/95 border border-white/15 hover:border-slate-300/35 text-xs font-bold text-white shadow-md cursor-pointer transition-all focus:outline-none focus:border-[#9cb4cc]"
           >
             <option value="SEMUA">Semua Kategori</option>
             {categories.map((cat) => (
@@ -414,7 +414,7 @@ export default function AdminInventarisView() {
             aria-label="Filter berdasarkan kondisi"
             value={kondisiFilter}
             onChange={(e) => setKondisiFilter(e.target.value as 'SEMUA' | KondisiBarang)}
-            className="h-11 px-3.5 rounded-xl bg-[#1c2432]/95 border border-white/15 text-xs font-bold text-white shadow-md cursor-pointer focus:outline-none focus:border-[#9cb4cc]"
+            className="h-11 px-3.5 rounded-xl bg-[#1c2432]/95 border border-white/15 hover:border-slate-300/35 text-xs font-bold text-white shadow-md cursor-pointer transition-all focus:outline-none focus:border-[#9cb4cc]"
           >
             <option value="SEMUA">Semua Kondisi</option>
             <option value="Baik">Baik</option>
@@ -425,7 +425,7 @@ export default function AdminInventarisView() {
       </div>
 
       {/* Table Card */}
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         {loading ? (
           <div className="p-8 text-center text-slate-400 text-sm">Memuat data inventaris dari database...</div>
         ) : items.length === 0 ? (
@@ -486,7 +486,7 @@ export default function AdminInventarisView() {
                               disabled={isQtyBusy || item.jumlah <= 0}
                               onClick={() => handleAdjustQuantity(item, -1)}
                               aria-label={`Kurangi jumlah ${item.nama_barang}`}
-                              className="w-7 h-7 rounded-lg bg-[#101620] hover:bg-white/15 border border-white/15 text-white font-bold flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="w-7 h-7 rounded-lg bg-[#101620] hover:bg-white/15 border border-white/15 text-white font-bold flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                             >
                               -
                             </button>
@@ -500,7 +500,7 @@ export default function AdminInventarisView() {
                               disabled={isQtyBusy}
                               onClick={() => handleAdjustQuantity(item, 1)}
                               aria-label={`Tambah jumlah ${item.nama_barang}`}
-                              className="w-7 h-7 rounded-lg bg-[#101620] hover:bg-white/15 border border-white/15 text-white font-bold flex items-center justify-center cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="w-7 h-7 rounded-lg bg-[#101620] hover:bg-white/15 border border-white/15 text-white font-bold flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                             >
                               +
                             </button>
@@ -512,7 +512,7 @@ export default function AdminInventarisView() {
                           <button
                             type="button"
                             onClick={() => openEdit(item)}
-                            className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-bold cursor-pointer transition-colors"
+                            className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/10 text-white text-xs font-bold cursor-pointer transition-all active:scale-95"
                           >
                             Edit
                           </button>
@@ -522,7 +522,7 @@ export default function AdminInventarisView() {
                               setDeleteError('');
                               setDeletingItem(item);
                             }}
-                            className="px-3.5 py-1.5 rounded-lg bg-[#9e3546]/25 hover:bg-[#9e3546]/45 border border-[#d68894]/35 text-rose-200 text-xs font-bold cursor-pointer transition-colors"
+                            className="px-3.5 py-1.5 rounded-lg bg-[#9e3546]/20 hover:bg-[#9e3546]/35 border border-[#c97885]/40 text-[#f0c4cb] text-xs font-bold cursor-pointer transition-all active:scale-95"
                           >
                             Hapus
                           </button>
@@ -562,7 +562,7 @@ export default function AdminInventarisView() {
             </div>
 
             {modalError && (
-              <div className="p-3 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {modalError}
               </div>
             )}
@@ -666,7 +666,7 @@ export default function AdminInventarisView() {
             className="w-full max-w-sm rounded-2xl bg-[#1c2432] border border-white/20 p-6 text-white space-y-4 shadow-2xl text-center"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#2b1f23] text-[#d6a5ab] border border-[#a87f87]/40 shadow-lg">
+            <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[#28151a] text-[#e08a98] border border-[#c97885]/40 shadow-lg">
               <span className="material-symbols-outlined text-[26px]">delete_forever</span>
             </div>
 
@@ -679,7 +679,7 @@ export default function AdminInventarisView() {
             </div>
 
             {deleteError && (
-              <div className="p-3 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs text-left">
+              <div className="p-3 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs text-left">
                 {deleteError}
               </div>
             )}
@@ -697,7 +697,7 @@ export default function AdminInventarisView() {
                 type="button"
                 onClick={handleDelete}
                 disabled={deleting}
-                className="h-10 rounded-xl bg-[#9e3546] hover:bg-[#af3e50] border border-[#d68894]/25 text-white font-headline font-black text-xs uppercase tracking-wider cursor-pointer transition-all disabled:opacity-50"
+                className="h-10 rounded-xl bg-[#9e3546] hover:bg-[#b03f52] border border-[#c97885]/40 text-white font-headline font-black text-xs uppercase tracking-wider cursor-pointer transition-all disabled:opacity-50"
               >
                 {deleting ? 'Menghapus...' : 'Ya, Hapus'}
               </button>

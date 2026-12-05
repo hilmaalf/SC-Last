@@ -121,9 +121,9 @@ export default function ForgotPasswordPage({ onNavigate }) {
 
                     {/* Pop-up / Banner Error Handling Merah Kaca */}
                     {error && (
-                        <div className="flex items-center gap-2.5 p-3 rounded-lg text-xs mb-4 border border-red-500/40 bg-[#3b2024]/90 text-[#e8a5ac] backdrop-blur-sm animate-fadeIn shadow-sm">
-                            <span className="material-symbols-outlined text-[18px] shrink-0 text-red-300">error</span>
-                            <p className="leading-relaxed text-[#e8a5ac] font-medium">{error}</p>
+                        <div className="flex items-center gap-2.5 p-3 rounded-lg text-xs mb-4 border border-[#c97885]/40 bg-[#28151a]/95 text-[#f0c4cb] backdrop-blur-sm animate-fadeIn shadow-sm">
+                            <span className="material-symbols-outlined text-[18px] shrink-0 text-[#e08a98]">error</span>
+                            <p className="leading-relaxed text-[#f0c4cb] font-medium">{error}</p>
                         </div>
                     )}
 

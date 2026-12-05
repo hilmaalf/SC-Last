@@ -262,7 +262,7 @@ const TRANSACTIONS_SQL = `
   WHERE b.customer_id = $1
     AND ($2::text = 'semua' OR $2::text = 'layanan')
     AND ($3::text IS NULL OR b.status = $3::text)
-  ORDER BY (b.tanggal + b.jam_booking) DESC, b.booking_id
+  ORDER BY b.tanggal DESC, b.blok_awal ASC, CASE WHEN b.status <> 'Batal' THEN 0 ELSE 1 END, b.created_at DESC, b.booking_id
   LIMIT $4 OFFSET $5`;
 
 // Versi ringan untuk menghitung total

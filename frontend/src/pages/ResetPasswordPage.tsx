@@ -2,39 +2,38 @@ import { useState, useEffect } from 'react';
 import api from '../services/api';
 
 export default function ResetPasswordPage({ onNavigate }) {
-    const [token, setToken] = useState('');
-    const [tipe, setTipe] = useState('');
+    const [initialParams] = useState(() => {
+        const params = new URLSearchParams(window.location.search);
+        return {
+            token: (params.get('token') || '').trim(),
+            tipe: (params.get('tipe') || '').trim(),
+        };
+    });
+    const [token] = useState(initialParams.token);
+    const [tipe] = useState(initialParams.tipe);
     const [newPassword, setNewPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
     const [showNew, setShowNew] = useState(false);
     const [showConfirm, setShowConfirm] = useState(false);
-    const [errorBanner, setErrorBanner] = useState('');
+    const [errorBanner, setErrorBanner] = useState(() =>
+        initialParams.token ? '' : 'Token tidak ditemukan. Silakan buka tautan resmi dari email Anda.'
+    );
     const [success, setSuccess] = useState(false);
     const [loading, setLoading] = useState(false);
 
-    // Baca ?token=... dan &tipe=undangan dari URL, lalu bersihkan URL setelah dibaca
+    // Bersihkan query string token dari URL setelah dibaca (aman untuk React StrictMode)
     useEffect(() => {
-        const params = new URLSearchParams(window.location.search);
-        const urlToken = params.get('token') || '';
-        const urlTipe = params.get('tipe') || '';
-        setToken(urlToken);
-        setTipe(urlTipe);
-
-        if (urlToken || urlTipe) {
+        if (initialParams.token || initialParams.tipe) {
             window.history.replaceState({}, document.title, window.location.pathname);
         }
-
-        if (!urlToken) {
-            setErrorBanner('Token tidak ditemukan. Silakan buka tautan resmi dari email Anda.');
-        }
-    }, []);
+    }, [initialParams.token, initialParams.tipe]);
 
     const isInvitation = tipe === 'undangan';
 
     // Indikator kekuatan sandi
     const getStrength = (pwd) => {
         if (!pwd) return { label: 'Belum diisi', color: 'text-slate-400' };
-        if (pwd.length < 8) return { label: 'Kurang Kuat (<8)', color: 'text-red-400' };
+        if (pwd.length < 8) return { label: 'Kurang Kuat (<8)', color: 'text-[#e08a98]' };
         const hasLetters = /[a-zA-Z]/.test(pwd);
         const hasNumbers = /[0-9]/.test(pwd);
         if (hasLetters && hasNumbers) return { label: 'Sempurna', color: 'text-emerald-400' };
@@ -154,8 +153,8 @@ export default function ResetPasswordPage({ onNavigate }) {
 
                     {/* Banner Error Validasi */}
                     {errorBanner && (
-                        <div className="mb-4 p-3 rounded-lg border border-red-500/40 bg-[#3b2024]/90 flex items-center gap-2 text-red-300 text-xs backdrop-blur-sm animate-fadeIn">
-                            <span className="material-symbols-outlined text-[18px] shrink-0 text-red-300">error</span>
+                        <div className="mb-4 p-3 rounded-lg border border-[#c97885]/40 bg-[#28151a]/95 flex items-center gap-2 text-[#f0c4cb] text-xs backdrop-blur-sm animate-fadeIn">
+                            <span className="material-symbols-outlined text-[18px] shrink-0 text-[#e08a98]">error</span>
                             <div>
                                 <span className="font-semibold uppercase tracking-wide block text-[10px]">Validasi Gagal</span>
                                 <p className="leading-snug">{errorBanner}</p>
@@ -215,7 +214,7 @@ export default function ResetPasswordPage({ onNavigate }) {
                                 <span>Konfirmasi Password Baru</span>
                                 {confirmPassword && (
                                     <span
-                                        className={`text-[10px] font-bold uppercase tracking-widest ${newPassword === confirmPassword ? 'text-emerald-400' : 'text-red-400'
+                                        className={`text-[10px] font-bold uppercase tracking-widest ${newPassword === confirmPassword ? 'text-emerald-400' : 'text-[#e08a98]'
                                             }`}
                                     >
                                         {newPassword === confirmPassword ? 'COCOK' : 'TIDAK COCOK'}

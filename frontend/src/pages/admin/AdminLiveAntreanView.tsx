@@ -3,8 +3,16 @@ import api from '../../services/api';
 import { getNext7DaysWIB } from '../../lib/jam';
 import LiveQueueFilterBar, { filterQueueRows } from '../../components/LiveQueueFilterBar';
 
+function addDaysYyyyMmDd(dateStr: string, offsetDays: number): string {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  if (!y || !m || !d) return dateStr;
+  return new Date(Date.UTC(y, m - 1, d + offsetDays)).toISOString().slice(0, 10);
+}
+
 export default function AdminLiveAntreanView() {
   const days = useMemo(() => getNext7DaysWIB(), []);
+  const todayStr = days[0].id;
+  const maxWalkInDate = useMemo(() => addDaysYyyyMmDd(todayStr, 7), [todayStr]);
   const [selectedDate, setSelectedDate] = useState(days[0].id);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('semua');
@@ -32,6 +40,18 @@ export default function AdminLiveAntreanView() {
   });
   const [manualSubmitting, setManualSubmitting] = useState(false);
   const [manualError, setManualError] = useState('');
+  const [manualDateClosedReason, setManualDateClosedReason] = useState('');
+
+  const validateWalkInDate = useCallback(
+    (tanggal: string): string => {
+      if (!tanggal) return 'Pilih tanggal antrean terlebih dahulu.';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(tanggal)) return 'Format tanggal tidak valid.';
+      if (tanggal < todayStr) return 'Tanggal tidak boleh berada di masa lampau.';
+      if (tanggal > maxWalkInDate) return 'Tanggal antrean walk-in maksimal H+7 (1 minggu ke depan).';
+      return '';
+    },
+    [todayStr, maxWalkInDate]
+  );
 
   const fetchAll = useCallback(async () => {
     try {
@@ -71,15 +91,26 @@ export default function AdminLiveAntreanView() {
   // Load slots saat modal manual dibuka atau tanggal berubah
   useEffect(() => {
     if (!showManualModal) return;
+    const dateErr = validateWalkInDate(manualForm.tanggal);
+    if (dateErr) {
+      setSlots([]);
+      setManualDateClosedReason('');
+      setManualForm((f) => (f.blok ? { ...f, blok: '' } : f));
+      return;
+    }
     api.get('/queues/slots', { params: { tanggal: manualForm.tanggal } })
       .then((res) => {
         const list = Array.isArray(res.data?.data) ? res.data.data : [];
         setSlots(list);
+        setManualDateClosedReason(res.data?.buka === false ? res.data?.alasan_tutup || 'Studio tutup pada tanggal ini.' : '');
         const firstAvail = list.find((s: any) => s.status === 'tersedia');
         setManualForm((f) => ({ ...f, blok: firstAvail ? String(firstAvail.blok) : '' }));
       })
-      .catch(() => setSlots([]));
-  }, [showManualModal, manualForm.tanggal]);
+      .catch(() => {
+        setSlots([]);
+        setManualDateClosedReason('');
+      });
+  }, [showManualModal, manualForm.tanggal, validateWalkInDate]);
 
   const handleAction = async (id: string, aksi: 'panggil' | 'konfirmasi' | 'selesai' | 'skip') => {
     setError('');
@@ -118,12 +149,13 @@ export default function AdminLiveAntreanView() {
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setManualError('');
-    if (!manualForm.tanggal) {
-      setManualError('Pilih tanggal antrean terlebih dahulu.');
+    const dateErr = validateWalkInDate(manualForm.tanggal);
+    if (dateErr) {
+      setManualError(dateErr);
       return;
     }
-    if (manualForm.tanggal < days[0].id) {
-      setManualError('Tanggal tidak boleh berada di masa lampau.');
+    if (manualDateClosedReason) {
+      setManualError(manualDateClosedReason);
       return;
     }
     const availableSlots = slots.filter((s) => s.status === 'tersedia');
@@ -249,17 +281,18 @@ export default function AdminLiveAntreanView() {
           <button
             type="button"
             onClick={fetchAll}
-            className="px-3.5 py-2.5 rounded-xl bg-[#1c2432] border border-white/15 text-white text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-[#253042]"
+            className="px-3.5 py-2.5 rounded-xl bg-[#1c2432] border border-white/15 text-white text-xs font-bold uppercase tracking-wider cursor-pointer hover:bg-[#253042] hover:border-slate-300/40 hover:shadow-[0_10px_24px_rgba(0,0,0,0.35),0_0_14px_rgba(155,183,212,0.18)] transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
           >
             Refresh
           </button>
           <button
             type="button"
             onClick={() => {
+              setManualError('');
               setManualForm((f) => ({ ...f, tanggal: selectedDate }));
               setShowManualModal(true);
             }}
-            className="px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg cursor-pointer hover:bg-neutral-800 flex items-center gap-1.5"
+            className="px-4 py-2.5 rounded-xl bg-neutral-900 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg cursor-pointer hover:bg-neutral-800 hover:shadow-[0_10px_25px_rgba(0,0,0,0.35)] hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center gap-1.5"
           >
             <span className="material-symbols-outlined text-[16px]">add</span>
             <span>Walk-In</span>
@@ -268,8 +301,8 @@ export default function AdminLiveAntreanView() {
       </div>
 
       {meta.buka === false && (
-        <div className="p-3.5 rounded-xl bg-[#201518]/95 border border-rose-500/40 text-rose-200 text-xs flex items-center gap-2.5">
-          <span className="material-symbols-outlined text-rose-400 text-[18px] shrink-0">event_busy</span>
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs flex items-center gap-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#d9939e]/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+          <span className="material-symbols-outlined text-[#e08a98] text-[18px] shrink-0">event_busy</span>
           <span>
             Studio tutup pada tanggal ini: <strong className="text-white">{meta.alasan_tutup || 'Bukan hari operasional'}</strong>
           </span>
@@ -277,7 +310,7 @@ export default function AdminLiveAntreanView() {
       )}
 
       {!isToday && (
-        <div className="p-3.5 rounded-xl bg-[#18212c]/95 border border-[#7b92ad]/40 text-slate-200 text-xs flex items-center gap-2.5">
+        <div className="p-3.5 rounded-xl bg-[#18212c]/95 border border-[#7b92ad]/40 text-slate-200 text-xs flex items-center gap-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#9cb4cc]/60 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35),0_0_16px_rgba(155,183,212,0.15)]">
           <span className="material-symbols-outlined text-[#9cb4cc] text-[18px] shrink-0">info</span>
           <span>
             Mode jadwal mendatang ({meta.hari ? `${meta.hari}, ${meta.tanggal}` : selectedDate}). Aksi <strong className="text-white">Panggil</strong>, <strong className="text-white">Skip</strong>, dan <strong className="text-white">Layani</strong> hanya aktif pada hari H.
@@ -286,14 +319,14 @@ export default function AdminLiveAntreanView() {
       )}
 
       {error && (
-        <div className="p-3.5 rounded-xl bg-rose-950/90 border border-rose-500/40 text-rose-200 text-xs">
+        <div className="p-3.5 rounded-xl bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
           {error}
         </div>
       )}
 
       {/* 2 KPI Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-xl flex flex-col justify-between gap-4 text-white">
+        <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-xl flex flex-col justify-between gap-4 text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.01] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_24px_50px_rgba(0,0,0,0.4),0_0_24px_rgba(155,183,212,0.2)] active:scale-[0.985]">
           <div className="space-y-2">
             <span className="block text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider text-slate-400">
               {isToday ? 'TOTAL ANTREAN HARI INI' : `TOTAL ANTREAN (${meta.hari ? `${meta.hari}, ${meta.tanggal}` : selectedDate})`}
@@ -313,7 +346,7 @@ export default function AdminLiveAntreanView() {
           </div>
         </div>
 
-        <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-xl flex flex-col justify-between gap-4 text-white">
+        <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-xl flex flex-col justify-between gap-4 text-white transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.01] hover:border-slate-300/40 hover:bg-[#1c2635] hover:shadow-[0_24px_50px_rgba(0,0,0,0.4),0_0_24px_rgba(155,183,212,0.2)] active:scale-[0.985]">
           <div className="space-y-2">
             <span className="block text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider text-slate-400">
               RATA-RATA DURASI PANGKAS
@@ -335,12 +368,12 @@ export default function AdminLiveAntreanView() {
       </div>
 
       {/* Antrean Dikerjakan */}
-      <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-4">
+      <div className="metallic-glass rounded-2xl p-5 sm:p-6 bg-[#1c2432]/95 border border-white/15 shadow-2xl space-y-4 transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.18)]">
         <h2 className="font-headline font-black text-xs sm:text-sm uppercase tracking-wider text-white">
           ANTREAN DIKERJAKAN
         </h2>
 
-        <div className="rounded-xl sm:rounded-2xl bg-[#101620] border border-white/10 p-5 sm:p-6 space-y-5">
+        <div className="rounded-xl sm:rounded-2xl bg-[#101620] border border-white/10 p-5 sm:p-6 space-y-5 transition-all duration-300 ease-out hover:border-slate-300/35 hover:bg-[#131b28] hover:shadow-[0_12px_28px_rgba(0,0,0,0.4),0_0_18px_rgba(155,183,212,0.16)] active:scale-[0.99]">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 space-y-1.5">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#243244] border border-white/15 text-[10px] font-headline font-bold uppercase tracking-wider text-[#cbd9e6]">
@@ -356,7 +389,7 @@ export default function AdminLiveAntreanView() {
               </p>
             </div>
 
-            <div className="rounded-xl bg-[#18212c] border border-white/10 px-4 py-2.5 text-center shrink-0 min-w-[96px]">
+            <div className="rounded-xl bg-[#18212c] border border-white/10 px-4 py-2.5 text-center shrink-0 min-w-[96px] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.03] hover:border-[#9cb4cc]/45 hover:bg-[#1e2938] hover:shadow-[0_10px_22px_rgba(0,0,0,0.35),0_0_14px_rgba(155,183,212,0.18)] active:scale-95">
               <span className="block text-[9px] font-headline font-bold uppercase tracking-wider text-slate-400">
                 NOMOR TIKET
               </span>
@@ -367,13 +400,12 @@ export default function AdminLiveAntreanView() {
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
-            <div className="inline-flex items-center gap-3 self-start px-4 py-2.5 rounded-xl bg-[#161f2c] border border-white/10">
+            <div className="inline-flex items-center gap-3 self-start px-4 py-2.5 rounded-xl bg-[#161f2c] border border-white/10 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#9cb4cc]/45 hover:bg-[#1c2738] hover:shadow-[0_10px_22px_rgba(0,0,0,0.35),0_0_14px_rgba(155,183,212,0.18)] active:scale-95">
               <span
-                className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                  activeServing
-                    ? 'bg-[#a7c9f8] shadow-[0_0_10px_#a7c9f8] animate-pulse'
-                    : 'bg-slate-500'
-                }`}
+                className={`w-2.5 h-2.5 rounded-full shrink-0 ${activeServing
+                  ? 'bg-[#a7c9f8] shadow-[0_0_10px_#a7c9f8] animate-pulse'
+                  : 'bg-slate-500'
+                  }`}
               />
               <div>
                 <span className="block text-[9px] font-headline font-bold uppercase tracking-wider text-slate-400">
@@ -390,7 +422,7 @@ export default function AdminLiveAntreanView() {
                 type="button"
                 disabled={busyId === activeServing.id || !isToday}
                 onClick={() => handleAction(activeServing.id, 'selesai')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-headline font-black text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-headline font-black text-xs uppercase tracking-wider shadow-lg transition-all cursor-pointer hover:scale-[1.02] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 <span className="material-symbols-outlined text-[16px]">check</span>
                 <span>SELESAI CUKUR</span>
@@ -401,7 +433,7 @@ export default function AdminLiveAntreanView() {
       </div>
 
       {/* Daftar Antrean / Kontrol Antrean */}
-      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl">
+      <div className="metallic-glass rounded-2xl overflow-hidden bg-[#1c2432]/95 border border-white/15 shadow-2xl transition-all duration-300 ease-out hover:border-slate-300/35 hover:shadow-[0_24px_50px_rgba(0,0,0,0.42),0_0_24px_rgba(155,183,212,0.16)]">
         <LiveQueueFilterBar
           title={`KONTROL ANTREAN ${isToday ? '' : `— ${meta.hari ? `${meta.hari}, ${meta.tanggal}` : selectedDate}`}`.trim()}
           countLabel={`${waitingCount} Menunggu di Studio`}
@@ -463,8 +495,8 @@ export default function AdminLiveAntreanView() {
                     <tr
                       key={q.id || q.nomor}
                       className={`transition-colors border-l-4 ${isServing
-                          ? 'bg-[#25364d]/75 border-l-[#a7c9f8] hover:bg-[#2a3d57]/85'
-                          : 'border-l-transparent hover:bg-white/5'
+                        ? 'bg-[#25364d]/75 border-l-[#a7c9f8] hover:bg-[#2a3d57]/85'
+                        : 'border-l-transparent hover:bg-white/5'
                         }`}
                     >
                       <td className="px-5 py-4 font-headline font-black whitespace-nowrap">
@@ -489,7 +521,7 @@ export default function AdminLiveAntreanView() {
                             SELESAI
                           </span>
                         ) : st === 'batal' ? (
-                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[10px] font-headline font-bold uppercase tracking-wider">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#9e3546]/20 border border-[#c97885]/40 text-[#f0c4cb] text-[10px] font-headline font-bold uppercase tracking-wider">
                             BATAL
                           </span>
                         ) : (
@@ -503,9 +535,9 @@ export default function AdminLiveAntreanView() {
                           <button
                             type="button"
                             onClick={() => setDetailQueue(q)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#273f5b] hover:bg-[#314e70] border border-[#5f80a8]/50 text-[#e2ecf5] text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#273f5b] hover:bg-[#314e70] border border-[#5f80a8]/50 text-[#e2ecf5] text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all hover:scale-[1.03] active:scale-95"
                           >
-                            <span className="material-symbols-outlined text-[15px]">info</span>
+                            <span className="material-symbols-outlined text-[7px]">info</span>
                             <span>Detail Antrean</span>
                           </button>
 
@@ -515,7 +547,7 @@ export default function AdminLiveAntreanView() {
                               disabled={isBusy || !isToday}
                               title={!isToday ? 'Hanya tersedia pada hari ini' : undefined}
                               onClick={() => handleAction(q.id, 'selesai')}
-                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 text-[10px] sm:text-[11px] font-headline font-black uppercase tracking-wider cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 text-[10px] sm:text-[11px] font-headline font-black uppercase tracking-wider cursor-pointer shadow-md transition-all hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                             >
                               <span className="material-symbols-outlined text-[15px]">check</span>
                               <span>Selesai</span>
@@ -528,7 +560,7 @@ export default function AdminLiveAntreanView() {
                               disabled={isBusy || !isToday}
                               title={!isToday ? 'Hanya tersedia pada hari ini' : undefined}
                               onClick={() => handleServe(q)}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 text-[10px] sm:text-[11px] font-headline font-black uppercase tracking-wider cursor-pointer shadow-md transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 text-[10px] sm:text-[11px] font-headline font-black uppercase tracking-wider cursor-pointer shadow-md transition-all hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                             >
                               <span className="material-symbols-outlined text-[15px]">play_arrow</span>
                               <span>Layani</span>
@@ -541,10 +573,10 @@ export default function AdminLiveAntreanView() {
                               disabled={isBusy || !isToday}
                               title={!isToday ? 'Hanya tersedia pada hari ini' : undefined}
                               onClick={() => handleAction(q.id, 'skip')}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#101620] hover:bg-[#192231] border border-white/10 text-white text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#101620] hover:bg-[#192231] border border-white/10 hover:border-white/25 text-white text-[10px] sm:text-[11px] font-headline font-bold uppercase tracking-wider cursor-pointer transition-all hover:scale-[1.03] active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:scale-100"
                             >
                               <span className="material-symbols-outlined text-[15px]">skip_next</span>
-                              <span>Lewati</span>
+                              <span>Skip</span>
                             </button>
                           )}
                         </div>
@@ -602,7 +634,7 @@ export default function AdminLiveAntreanView() {
             </div>
 
             {manualError && (
-              <div className="p-3 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="p-3 rounded-lg bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {manualError}
               </div>
             )}
@@ -647,9 +679,15 @@ export default function AdminLiveAntreanView() {
                   <label className="block font-bold uppercase text-slate-300 mb-1">Tanggal</label>
                   <input
                     type="date"
+                    min={todayStr}
+                    max={maxWalkInDate}
                     value={manualForm.tanggal}
-                    onChange={(e) => setManualForm({ ...manualForm, tanggal: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg bg-[#0f141c] border border-white/15 text-white"
+                    onChange={(e) => {
+                      const nextDate = e.target.value;
+                      setManualForm({ ...manualForm, tanggal: nextDate });
+                      setManualError(validateWalkInDate(nextDate));
+                    }}
+                    className="w-full h-10 px-3 rounded-lg bg-[#0f141c] border border-white/15 text-white [color-scheme:dark] focus:outline-none focus:border-[#9cb4cc]"
                   />
                 </div>
                 <div>
@@ -657,7 +695,7 @@ export default function AdminLiveAntreanView() {
                   <select
                     value={manualForm.blok}
                     onChange={(e) => setManualForm({ ...manualForm, blok: e.target.value })}
-                    className="w-full h-10 px-3 rounded-lg bg-[#0f141c] border border-white/15 text-white"
+                    className="w-full h-10 px-3 rounded-lg bg-[#0f141c] border border-white/15 text-white focus:outline-none focus:border-[#9cb4cc]"
                   >
                     <option value="">-- Pilih Blok --</option>
                     {slots
@@ -673,7 +711,7 @@ export default function AdminLiveAntreanView() {
               <button
                 type="submit"
                 disabled={manualSubmitting}
-                className="w-full h-11 rounded-xl bg-white text-neutral-900 font-headline font-black uppercase tracking-wider cursor-pointer disabled:opacity-50"
+                className="w-full h-11 rounded-xl bg-white hover:bg-slate-100 text-neutral-900 font-headline font-black uppercase tracking-wider cursor-pointer transition-all active:scale-[0.98] disabled:opacity-50"
               >
                 {manualSubmitting ? 'MENYIMPAN...' : 'SIMPAN ANTREAN'}
               </button>

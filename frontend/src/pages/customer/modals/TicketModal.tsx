@@ -11,6 +11,11 @@ export default function TicketModal({ isOpen, onClose, ticketData }) {
         status: 'CONFIRMED',
     };
 
+    const displayTanggal =
+        typeof data.tanggal === 'string' && /^\d{4}-\d{2}-\d{2}/.test(data.tanggal.trim())
+            ? data.tanggal.trim().slice(0, 10)
+            : data.tanggal || 'Rabu, 26 Okt 2026';
+
     return (
         <div
             className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn"
@@ -72,7 +77,7 @@ export default function TicketModal({ isOpen, onClose, ticketData }) {
                         </div>
                         <div className="flex justify-between items-center py-1 border-b border-white/5">
                             <span className="text-slate-400 font-medium">Tanggal Kunjungan</span>
-                            <span className="text-right font-semibold text-white">{data.tanggal || 'Rabu, 26 Okt 2026'}</span>
+                            <span className="text-right font-semibold text-white">{displayTanggal}</span>
                         </div>
                         <div className="flex justify-between items-center py-1 border-b border-white/5">
                             <span className="text-slate-400 font-medium">Waktu Sesi</span>

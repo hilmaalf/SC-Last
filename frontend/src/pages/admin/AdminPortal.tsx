@@ -212,13 +212,13 @@ export default function AdminPortal({
               <div className="flex items-center gap-2.5 min-w-0">
                 <span className="relative flex h-2.5 w-2.5 shrink-0">
                   <span
-                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${shopOpen ? 'bg-emerald-400' : 'bg-rose-400'
+                    className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${shopOpen ? 'bg-emerald-400' : 'bg-[#e08a98]'
                       }`}
                   ></span>
                   <span
                     className={`relative inline-flex rounded-full h-2.5 w-2.5 ${shopOpen
                       ? 'bg-emerald-400 shadow-[0_0_8px_#34d399]'
-                      : 'bg-rose-400 shadow-[0_0_8px_#f43f5e]'
+                      : 'bg-[#e08a98] shadow-[0_0_8px_#e08a98]'
                       }`}
                   ></span>
                 </span>
@@ -250,7 +250,7 @@ export default function AdminPortal({
               )}
             </div>
             {statusError && (
-              <p className={`mt-2 px-2 text-[10px] font-medium text-rose-300 ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
+              <p className={`mt-2 px-2 text-[10px] font-medium text-[#e08a98] ${sidebarCollapsed ? 'lg:hidden' : ''}`}>
                 {statusError}
               </p>
             )}
@@ -326,7 +326,7 @@ export default function AdminPortal({
               type="button"
               title={sidebarCollapsed ? 'Keluar' : undefined}
               onClick={onLogout}
-              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-headline font-bold uppercase tracking-wider text-rose-300/80 hover:bg-rose-500/15 hover:text-rose-200 transition-all duration-200 cursor-pointer border border-transparent hover:border-rose-500/30 hover:scale-[1.02] active:scale-98 ${
+              className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-headline font-bold uppercase tracking-wider text-[#e08a98] hover:bg-[#9e3546]/25 hover:text-[#f0c4cb] transition-all duration-200 cursor-pointer border border-transparent hover:border-[#c97885]/40 hover:scale-[1.02] active:scale-98 ${
                 sidebarCollapsed ? 'lg:justify-center lg:px-0 lg:py-2.5' : ''
               }`}
             >

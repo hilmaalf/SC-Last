@@ -79,7 +79,7 @@ export const createAdmin = async (req: Request, res: Response): Promise<void> =>
     });
 
     // Email dikirim setelah akun tersimpan. Kalau gagal, akun tetap ada dan SuperAdmin diberi tahu.
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').trim().replace(/\/+$/, '');
     let emailTerkirim = true;
     try {
       await sendInviteEmail(email, full_name, `${frontendUrl}/reset-password?token=${token}&tipe=undangan`);
@@ -279,7 +279,7 @@ export const resetAdminPassword = async (req: Request, res: Response): Promise<v
       return t;
     });
 
-    const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173';
+    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:5173').trim().replace(/\/+$/, '');
     let emailTerkirim = true;
     try {
       await sendAdminResetEmail(admin.email, admin.full_name, `${frontendUrl}/reset-password?token=${token}`);

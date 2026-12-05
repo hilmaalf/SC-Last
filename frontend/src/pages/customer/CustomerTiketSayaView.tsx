@@ -5,9 +5,11 @@ import { useAuth } from '../../context/AuthContext';
 export default function CustomerTiketSayaView({
   onCancelTicket,
   onNavigateToBooking,
+  refreshKey = 0,
 }: {
   onCancelTicket?: (ticket: { id: string; nomor: string; jam_mulai: string; tanggal?: string; harga?: number }) => void;
   onNavigateToBooking?: () => void;
+  refreshKey?: number;
 }) {
   const { user } = useAuth();
   const [ticket, setTicket] = useState<any>(null);
@@ -75,7 +77,7 @@ export default function CustomerTiketSayaView({
 
   useEffect(() => {
     fetchMyTicket();
-  }, [fetchMyTicket]);
+  }, [fetchMyTicket, refreshKey]);
 
   const canCancel = ticket && String(ticket.status).toLowerCase() === 'menunggu';
   const ticketPrice = ticket?.harga ?? ticket?.nominal ?? null;
@@ -207,7 +209,7 @@ export default function CustomerTiketSayaView({
                         harga: ticketPrice ?? undefined,
                       })
                     }
-                    className="w-full h-11 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-200 text-xs font-headline font-bold uppercase tracking-wider transition-all cursor-pointer"
+                    className="w-full h-11 rounded-xl bg-[#9e3546]/20 hover:bg-[#9e3546]/35 border border-[#c97885]/40 text-[#f0c4cb] text-xs font-headline font-bold uppercase tracking-wider transition-all cursor-pointer active:scale-[0.98]"
                   >
                     BATALKAN ANTREAN INI
                   </button>

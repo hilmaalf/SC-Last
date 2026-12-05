@@ -1,6 +1,5 @@
-// Pemetaan kategori layanan dari nama treatment.
+// Pemetaan kategori layanan dari nama treatment supaya pengelompokan layanan selalu konsisten.
 // Dipakai bersama oleh halaman Pricelist (landing & portal customer) dan Booking,
-// supaya pengelompokan layanan selalu konsisten di seluruh aplikasi.
 
 export type KategoriLayanan = 'HAIRCUT' | 'PERM SERVICE' | 'KERATIN SERVICE' | 'OTHER SERVICES';
 

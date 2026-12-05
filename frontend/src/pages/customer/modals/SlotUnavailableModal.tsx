@@ -20,7 +20,7 @@ export default function SlotUnavailableModal({
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Accent Top Rim (Soft Muted Rose Slate) */}
-                <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#a87f87] to-transparent" />
+                <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c97885] to-transparent" />
 
                 {/* Close Button */}
                 <button
@@ -33,11 +33,11 @@ export default function SlotUnavailableModal({
 
                 {/* Header with soft warning badge */}
                 <div className="flex items-start gap-4 mb-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#2b1f23] border border-[#a87f87]/40 text-[#d6a5ab] flex items-center justify-center shrink-0 shadow-md">
+                    <div className="w-12 h-12 rounded-xl bg-[#28151a] border border-[#c97885]/40 text-[#e08a98] flex items-center justify-center shrink-0 shadow-md">
                         <span className="material-symbols-outlined text-2xl">event_busy</span>
                     </div>
                     <div className="space-y-1 pr-6">
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#2b1f23] border border-[#a87f87]/40 text-[#d6a5ab] text-[10px] font-sans font-bold uppercase tracking-wider">
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#28151a] border border-[#c97885]/40 text-[#f0c4cb] text-[10px] font-sans font-bold uppercase tracking-wider">
                             <span>Jadwal Penuh</span>
                         </div>
                         <h3 className="font-display font-black text-lg sm:text-xl text-white tracking-wide mt-1 uppercase">
@@ -65,7 +65,7 @@ export default function SlotUnavailableModal({
                             <span className="material-symbols-outlined text-sm text-[#9cb4cc]">schedule</span>
                             Waktu Terpilih
                         </span>
-                        <span className="font-display font-bold text-[#d6a5ab] tabular-nums">{slotTime}</span>
+                        <span className="font-display font-bold text-[#e08a98] tabular-nums">{slotTime}</span>
                     </div>
                     <div className="flex items-start gap-2 pt-0.5 text-[11px] leading-relaxed text-slate-300">
                         <span className="material-symbols-outlined text-sm text-[#9cb4cc] shrink-0 mt-0.5">info</span>

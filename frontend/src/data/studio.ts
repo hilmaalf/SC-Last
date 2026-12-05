@@ -25,7 +25,7 @@ export const studio: StudioConfig = {
     jamBuka: '08.00',
     jamTutup: '12.30',
     pembayaran: 'Tunai & QRIS (Di Kasir Studio)',
-    whatsapp: '6281548340065', // Kontak WhatsApp Mas Fahmi (+62 815-4834-0065)
+    whatsapp: '6281548340065', // Kontak WhatsApp Mas Fahmi 
     whatsappDisplay: '+62 815-4834-0065',
     alamat: 'Griya Pasific Indah E16, Randusari, Teras, Boyolali, Jawa Tengah',
     mapsUrl: 'https://maps.app.goo.gl/W8CFToP85ADJSMQA8',

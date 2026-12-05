@@ -94,7 +94,7 @@ export default function CancelBookingModal({
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#a87f87] to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c97885] to-transparent" />
         <button
           type="button"
           onClick={handleClose}
@@ -104,26 +104,24 @@ export default function CancelBookingModal({
           <span className="material-symbols-outlined text-[20px]">close</span>
         </button>
 
-        <div className="w-14 h-14 rounded-2xl bg-[#2b1f23] border border-[#a87f87]/40 flex items-center justify-center mb-4 text-[#d6a5ab] shadow-md">
-          <span className="material-symbols-outlined text-[28px]">
-            {isTooLate ? 'event_busy' : 'warning'}
-          </span>
-        </div>
+        {!isTooLate && (
+          <div className="w-14 h-14 rounded-2xl bg-[#28151a] border border-[#c97885]/40 flex items-center justify-center mb-4 text-[#e08a98] shadow-md">
+            <span className="material-symbols-outlined text-[28px]">warning</span>
+          </div>
+        )}
 
         {isTooLate ? (
           <>
-            <span className="mb-2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#2b1f23] border border-[#a87f87]/40 text-[#d6a5ab] text-[10px] font-headline font-bold uppercase tracking-wider">
+            <span className="mb-2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#28151a] border border-[#c97885]/40 text-[#f0c4cb] text-[10px] font-headline font-bold uppercase tracking-wider">
               PEMBATALAN DITUTUP
             </span>
             <h3 className="font-headline font-black text-base sm:text-lg text-white uppercase tracking-wide">
-              TIDAK BISA BATALKAN BOOKING
+              GAGAL BATALKAN BOOKING
             </h3>
             <p className="font-body text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
               {tooLateMsg || (
                 <>
-                  Mohon maaf, antrean <strong className="text-white">{ticketCode}</strong> pada pukul{' '}
-                  <strong className="text-white">{formattedTime}</strong> sudah tidak bisa dibatalkan karena waktu layanan kurang dari{' '}
-                  <strong className="text-white">10 menit</strong> lagi (sudah terlalu mepet).
+                  Mohon maaf, antrean {ticketCode} pada pukul {formattedTime} sudah tidak bisa dibatalkan.
                 </>
               )}
             </p>
@@ -153,7 +151,7 @@ export default function CancelBookingModal({
             </p>
 
             {error && (
-              <div className="mt-3 w-full p-2.5 rounded-lg bg-rose-950/70 border border-rose-500/40 text-rose-200 text-xs">
+              <div className="mt-3 w-full p-2.5 rounded-lg bg-[#28151a]/95 border border-[#c97885]/40 text-[#f0c4cb] text-xs">
                 {error}
               </div>
             )}
@@ -171,7 +169,7 @@ export default function CancelBookingModal({
                 type="button"
                 disabled={isProcessing}
                 onClick={handleConfirm}
-                className="h-11 rounded-xl bg-[#9e3546] hover:bg-[#af3e50] border border-[#d68894]/25 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg transition-all cursor-pointer disabled:opacity-50"
+                className="h-11 rounded-xl bg-[#9e3546] hover:bg-[#b03f52] border border-[#c97885]/40 text-white text-xs font-headline font-black uppercase tracking-wider shadow-lg transition-all cursor-pointer disabled:opacity-50"
               >
                 {isProcessing ? 'MEMPROSES...' : 'YA, BATALKAN'}
               </button>

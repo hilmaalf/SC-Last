@@ -69,10 +69,10 @@ export default function LiveQueueFilterBar({
             <button
               type="button"
               onClick={() => onSelectDate(todayId)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border active:scale-95 ${
                 selectedDate === todayId
                   ? 'bg-white text-neutral-900 border-white shadow-sm'
-                  : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white'
+                  : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white hover:-translate-y-0.5'
               }`}
             >
               Hari Ini
@@ -82,10 +82,10 @@ export default function LiveQueueFilterBar({
             <button
               type="button"
               onClick={() => onSelectDate(tomorrowId)}
-              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+              className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border active:scale-95 ${
                 selectedDate === tomorrowId
                   ? 'bg-white text-neutral-900 border-white shadow-sm'
-                  : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white'
+                  : 'bg-white/5 text-slate-300 border-white/15 hover:bg-white/10 hover:text-white hover:-translate-y-0.5'
               }`}
             >
               Besok
@@ -138,10 +138,10 @@ export default function LiveQueueFilterBar({
                 key={opt.id}
                 type="button"
                 onClick={() => onStatusFilterChange(opt.id)}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-headline font-bold uppercase tracking-wider transition-all cursor-pointer border active:scale-95 ${
                   active
                     ? 'bg-[#7b92ad]/30 text-white border-[#a4b8ce] shadow-[0_0_10px_rgba(156,180,204,0.35)]'
-                    : 'bg-[#101620] text-slate-300 border-white/10 hover:border-white/25 hover:text-white'
+                    : 'bg-[#101620] text-slate-300 border-white/10 hover:border-white/25 hover:text-white hover:-translate-y-0.5'
                 }`}
               >
                 {opt.label}
